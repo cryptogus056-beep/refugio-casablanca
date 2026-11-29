@@ -35,3 +35,5 @@ footer { color:#5c685c; padding-top:14px; border-top:1px solid var(--linea); tex
   .firma { font-size:15px; } header a { font-size:12px; }
   nav { gap:6px; } nav label { display:none; } select { font-size:14px; }
 }
+
+.enlaces { display:flex; flex-wrap:wrap; gap:8px 18px; }

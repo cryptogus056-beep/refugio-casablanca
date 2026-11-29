@@ -1,5 +1,5 @@
 try {
-  await import('./index-C1QTbcJS.js');
+  await import('./index-d0fc278c.js');
 } catch (error) {
   // El comparativo también se puede explorar en dispositivos sin WebGL2.
   const estado = document.getElementById('loadingTxt');

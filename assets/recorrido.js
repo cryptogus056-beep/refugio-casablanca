@@ -2,15 +2,15 @@
 // vistas están en grados para poder ajustar las diez paradas en un solo lugar.
 export const vistas = {
   llegada: [312, -3], estac: [308, -5], terraza: [236, -10],
-  parrilla: [282, -16], tinaja: [0, -15], comedor: [117, -12],
+  parrilla: [294, -21], tinaja: [0, -15], comedor: [117, -12],
   bano: [120, -14], hab1: [296, -14], hab2: [42, -14], piscina: [177, -12]
 };
 
 export const luz = {
   day: {
-    fog: 0xc9d7df, cloud: 0xfff7ea, cloudAmt: 0.9, sunDir: [-0.61, 0.67, 0.43],
-    sunCol: 0xffe8c6, sunI: 2.7, hemiSky: 0xe6efff, hemiGround: 0xc1ac94,
-    hemiI: 1.42, lampI: 2.3, exp: 1.08, turbidity: 3.1, rayleigh: 1.52,
+    fog: 0xc9d7df, cloud: 0xfff7ea, cloudAmt: 0.9, sunDir: [-0.43, 0.58, -0.69],
+    sunCol: 0xffe8c6, sunI: 3.0, hemiSky: 0xe6efff, hemiGround: 0xc1ac94,
+    hemiI: 1.16, lampI: 2.3, exp: 1.08, turbidity: 3.1, rayleigh: 1.52,
     mie: 0.004, envI: 0.48, groundBounce: 0xa89579
   },
   sunset: {
@@ -46,6 +46,15 @@ export function prepararMateriales(casa, muebles, fotos) {
     tela.bumpMap = tela.map;
     tela.bumpScale = 0.008;
   }
+
+  muebles.sailBeige.userData.cobertura = 0.75;
+  muebles.sailGreen.userData.cobertura = 0.62;
+  muebles.rattan.userData.tile = 0.18;
+  muebles.glassTop.color.set(0xd2d6c5);
+  muebles.glassTop.opacity = 0.54;
+  muebles.glassTop.metalness = 0.09;
+  muebles.glassTop.roughness = 0.28;
+  muebles.contact.opacity = 0.65;
 
   const agua = muebles.water;
   agua.color.set(0x368d92);
@@ -88,23 +97,7 @@ export function construirTinaja(batch, m, tub) {
 }
 
 export function completarEspacios(batch, m, {roundedBox, material}) {
-  const arcilla = material(0xad5847, {rough: 0.92});
   const lino = material(0xd5bfa2, {rough: 1});
-  const ceramica = material(0xdad2bb, {rough: 0.47});
-  function cojin(x, y, z, acabado, ancho, alto, fondo, giro) {
-    batch.geo(new roundedBox(ancho, alto, fondo, 2, 0.055), acabado, x, y, z, -0.20, giro);
-  }
-  cojin(-3.04, 0.64, 2.77, arcilla, 0.38, 0.34, 0.17, 0.1);
-  cojin(-1.96, 0.62, 2.75, lino, 0.37, 0.32, 0.16, -0.16);
-  for (const [x, acabado] of [[-2.3, lino], [2.32, arcilla]]) {
-    cojin(x, 0.66, -2.65, acabado, 0.42, 0.17, 0.25, 0.03);
-  }
-  // Cerámica, fruta y tabla en las superficies existentes de la cocina.
-  batch.cyl(0.14, 0.09, 0.04, ceramica, 0.06, 0.76, 1.78, 24);
-  for (const [x,z] of [[0.02,1.75],[0.1,1.77],[0.06,1.83]]) {
-    batch.sphere(0.043, m.green, x, 0.812, z, 1, 0.91, 1);
-  }
-  batch.box(0.32, 0.018, 0.21, m.woodOak, 0.07, 0.902, 2.75, 0.13);
   // Las juntas siguen las dos paredes revestidas que aparecen en las fotos.
   const lechada = material(0x9d9991, {rough: 0.92});
   for (let altura = 0.38; altura < 2.15; altura += 0.48) {
@@ -117,42 +110,122 @@ export function completarEspacios(batch, m, {roundedBox, material}) {
   batch.box(1, 0.022, 0.024, m.chrome, 3.0, 1.99, 2.05);
   batch.geo(new roundedBox(0.21, 0.055, 0.15, 2, 0.018), lino, 3.25, 0.865, 0.31);
 
-  // Juntas del pavimento de terraza y tensores de la malla.
-  const junta = material(0x978671, {rough: 1});
-  for (let x = -8.95; x < -3.55; x += 1.2) batch.box(0.009, 0.001, 7.48, junta, x, -0.019, -0.15);
-  for (let z = -3.3; z < 3.61; z += 1.2) batch.box(6.05, 0.001, 0.009, junta, -6.575, -0.019, z);
   for (const z of [-3.4, -0.1, 3.2]) {
     batch.box(5.42, 0.016, 0.016, m.steel, -6.45, 2.67, z);
   }
-  // Platos y vasos bajo la malla, a escala respecto de la mesa exterior.
-  for (const [x,z] of [[-6.98,2.01],[-6.22,2.39]]) {
-    batch.cyl(0.12, 0.093, 0.018, ceramica, x, 0.752, z, 28);
-    batch.cyl(0.03, 0.028, 0.1, m.glassTop, x + 0.18, 0.752, z, 16);
-  }
 }
 
-// Parrilla de tambor abierta. El medio cilindro y las tapas comparten el
-// mismo eje que las varillas y descansan sobre el bastidor existente.
+// La segunda foto de la terraza muestra la tapa cerrada y el frente del carro.
 export function construirParrilla(batch, m, {Cylinder, Circle, material}) {
-  const acero = material(0x454841, {rough: 0.62, metal: 0.35, side: 2});
-  const ceniza = material(0x59534e, {rough: 1});
-  const radio = 0.24;
-  const largo = 0.84;
-  const cuerpo = new Cylinder(radio, radio, largo, 24, 1, true, 0, Math.PI);
-  cuerpo.rotateZ(-Math.PI / 2);
-  batch.geo(cuerpo, acero, 0, 0.98, 0);
-  for (const x of [-largo / 2, largo / 2]) {
-    const tapa = new Circle(radio, 24, Math.PI, Math.PI);
-    tapa.rotateY(Math.PI / 2);
-    batch.geo(tapa, acero, x, 0.98, 0);
+  const esmalte = material(0x323635, {rough: 0.44, metal: 0.38, side: 2});
+  const hierro = material(0x303230, {rough: 0.65, metal: 0.28});
+  const radio = 0.245;
+  const ancho = 0.77;
+  const junta = 0.88;
+  const tapa = new Cylinder(radio, radio, ancho, 48, 1, true, 0, Math.PI);
+  tapa.rotateZ(Math.PI / 2);
+  batch.geo(tapa, esmalte, 0, junta, 0);
+  for (const lado of [-1, 1]) {
+    const costado = new Circle(radio, 48, 0, Math.PI);
+    costado.rotateY(lado * Math.PI / 2);
+    batch.geo(costado, esmalte, lado * ancho / 2, junta, 0);
   }
-  for (let x = -0.38; x <= 0.39; x += 0.065) {
-    batch.box(0.013, 0.013, 0.46, m.steel, x, 0.973, 0);
+  batch.box(ancho, 0.19, 2 * radio, hierro, 0, junta - 0.19, 0);
+  batch.box(ancho + 0.013, 0.014, 2 * radio + 0.013, esmalte, 0, junta - 0.007, 0);
+  // El caño queda hueco y arranca bajo la superficie curva.
+  batch.geo(new Cylinder(0.035, 0.035, 0.20, 24, 1, true), esmalte, 0.21, 1.195, -0.05);
+  for (const x of [-0.16, 0.16]) batch.box(0.017, 0.017, 0.081, hierro, x, 0.898, 0.253);
+  batch.geo(new Cylinder(0.018, 0.018, 0.37, 20), m.woodOak, 0, 0.906, 0.29, 0, 0, Math.PI / 2);
+  batch.box(0.22, 0.025, 0.33, m.woodOak, -0.47, 0.865, 0);
+
+  for (const z of [-0.18, 0.18]) {
+    batch.box(0.029, 0.71, 0.029, hierro, -0.30, -0.018, z);
+    batch.box(0.029, 0.60, 0.029, hierro, 0.30, 0.09, z);
+    batch.box(0.61, 0.025, 0.022, hierro, 0, 0.23, z);
+    const wheelZ = Math.sign(z) * 0.215;
+    batch.geo(new Cylinder(0.109, 0.109, 0.042, 28), m.blackMatte, 0.30, 0.09, wheelZ, Math.PI / 2);
+    batch.geo(new Cylinder(0.034, 0.034, 0.048, 16), hierro, 0.30, 0.09, wheelZ, Math.PI / 2);
   }
-  for (let i = 0; i < 10; i++) {
-    batch.sphere(0.05, ceniza, -0.34 + (i % 5) * 0.16, 0.8, i < 5 ? -0.045 : 0.055, 1.5, 0.65, 1, 8);
+  for (let x = -0.3; x <= 0.31; x += 0.06) batch.box(0.012, 0.012, 0.36, hierro, x, 0.242, 0);
+}
+
+// El respaldo de fibra se curva hacia los brazos alrededor del asiento.
+export function sillaTerraza(batch, m, Box, x, z, giro) {
+  batch.push(x, 0, z, giro);
+  batch.box(0.45, 0.038, 0.44, m.rattan, 0, 0.418, 0);
+  const respaldo = new Box(0.47, 0.36, 0.022, 18, 6, 1);
+  const pos = respaldo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const borde = Math.abs(pos.getX(i)) / 0.235;
+    const v = pos.getY(i) / 0.36 + 0.5;
+    pos.setXYZ(i, pos.getX(i) * (1 + v * 0.04), pos.getY(i) - v * 0.115 * borde ** 4,
+      pos.getZ(i) + 0.23 * borde ** 2.8 - v * 0.06);
   }
-  for (const z of [-0.245,0.245]) batch.box(0.86, 0.021, 0.021, acero, 0, 0.97, z);
+  respaldo.computeVertexNormals();
+  batch.geo(respaldo, m.rattan, 0, 0.637, -0.205);
+  for (const lado of [-1, 1]) {
+    batch.cyl(0.012, 0.014, 0.47, m.black, lado * 0.20, -0.019, -0.18, 10, -0.10, -lado * 0.04);
+    batch.cyl(0.012, 0.014, 0.47, m.black, lado * 0.20, -0.019, 0.18, 10, 0.12, -lado * 0.04);
+    batch.box(0.021, 0.021, 0.34, m.steel, lado * 0.228, 0.64, 0.017);
+    batch.cyl(0.011, 0.011, 0.21, m.steel, lado * 0.226, 0.444, 0.178, 10);
+  }
+  batch.pop();
+}
+
+export function colgarMalla(batch, muebles, {Plane, material}) {
+  // Paño lateral detrás del carro. El borde inferior queda libre sobre el suelo.
+  const tejido = material(0xffffff, {
+    map: muebles.sailGreen.map, rough: 1, side: 2, opacity: 0.87, keepUV: true
+  });
+  tejido.userData.cobertura = 0.62;
+  const alto = 1.83;
+  const largo = 3.25;
+  const paño = new Plane(largo, alto, 24, 10);
+  const pos = paño.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const u = pos.getX(i) / largo + 0.5;
+    const v = 0.5 - pos.getY(i) / alto;
+    const caida = Math.sin(Math.PI * u);
+    pos.setXYZ(i, pos.getX(i), pos.getY(i) - caida * (0.045 + 0.09 * v),
+      caida * v * (0.07 + 0.035 * Math.sin(u * 15)));
+  }
+  paño.computeVertexNormals();
+  batch.geo(paño, tejido, -9.09, 2.68 - alto / 2, -1.75, 0, Math.PI / 2);
+}
+
+export function configurarSol(renderer, sol, movil, filtroPCF) {
+  renderer.shadowMap.type = filtroPCF;
+  const sombra = sol.shadow;
+  const resolucion = Math.min(renderer.capabilities.maxTextureSize, movil ? 2048 : 3072);
+  sombra.mapSize.set(resolucion, resolucion);
+  // La casa, su jardín y los árboles próximos caben en esta proyección.
+  Object.assign(sombra.camera, {left: -22, right: 22, top: 22, bottom: -22, near: 35, far: 155});
+  sombra.camera.updateProjectionMatrix();
+  sombra.bias = -0.000075;
+  sombra.normalBias = 0.007;
+  sombra.radius = 1.55;
+}
+
+export function sombrasDeMalla(grupo, DepthMaterial, rgbaPacking) {
+  // El mapa solar almacena profundidad binaria. Una trama estable de cuatro
+  // texeles deja pasar luz por las telas y el filtro PCF la promedia en el piso.
+  for (const objeto of grupo.children) {
+    const cobertura = objeto.material.userData.cobertura;
+    if (cobertura === undefined) continue;
+    objeto.castShadow = true;
+    const profundidad = new DepthMaterial({depthPacking: rgbaPacking});
+    profundidad.onBeforeCompile = shader => {
+      shader.uniforms.cobertura = {value: cobertura};
+      shader.fragmentShader = 'uniform float cobertura;\n' + shader.fragmentShader.replace(
+        '#include <alphatest_fragment>', `#include <alphatest_fragment>
+          vec2 cell = mod(floor(gl_FragCoord.xy), 2.);
+          float umbral = (2. * mod(cell.x + cell.y, 2.) + cell.y + 0.5) / 4.;
+          if (umbral > cobertura) discard;`
+      );
+    };
+    objeto.customDepthMaterial = profundidad;
+  }
+  return grupo;
 }
 
 export function bordeJardin(batch, {Icosahedron, Plane, material}) {
