@@ -2,14 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f1a16">
 <meta name="robots" content="noindex, nofollow">
 <title>Refugio Casablanca · Recorrido 3D</title>
 <meta name="description" content="Recorrido virtual 3D de la cabaña Refugio Casablanca, con tinaja y piscina, en el valle de Casablanca, Chile.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8642e'/%3E%3Cpath d='M12 34 32 15l20 19h-6v15H18V34z' fill='%23fff'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-C1QTbcJS.js"></script>
+  <script type="module" crossorigin src="./assets/inicio.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DOEghCXK.css">
+  <link rel="stylesheet" href="./assets/visita.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -86,19 +87,29 @@
   <p id="pCap"></p>
 </div>
 
-<div id="welcome" class="welcome">
-  <div class="welcome-inner">
-    <div class="logo big"></div>
-    <h1 data-i18n="title">Refugio Casablanca</h1>
-    <p class="tag" data-i18n="tagline"></p>
-    <p class="sub" data-i18n="welcomeSub"></p>
-    <div id="langPills" class="pills"></div>
-    <button id="start" class="btn primary huge"><span data-i18n="start">Comenzar recorrido</span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-    <button id="howto" class="linkbtn" data-i18n="guide.link">¿Cómo se usa?</button>
-    <p class="small" id="loadingTxt" data-i18n="loading"></p>
-    <p class="small dim" data-i18n="approx"></p>
+<section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
+  <div class="cover">
+    <header class="cover-head">
+      <div class="signature"><i aria-hidden="true">Rc</i><span>Lo Orozco <b>·</b> Chile</span></div>
+      <div id="langPills" class="pills"></div>
+    </header>
+    <main class="cover-main">
+      <div class="cover-copy">
+        <p class="kicker" data-i18n="edition">Recorrido 3D · 10 paradas</p>
+        <h1 id="welcomeTitle">Refugio <em>Casablanca</em></h1>
+        <p class="sub" data-i18n="welcomeSub">Cabaña con tinaja y piscina en el valle de Casablanca, Chile.</p>
+        <button id="start" class="btn primary huge" disabled><span data-i18n="start">Comenzar recorrido</span><span aria-hidden="true">→</span></button>
+        <div class="cover-links"><button id="howto" class="linkbtn" data-i18n="guide.link">¿Cómo se usa?</button><a href="./comparativo.html" data-i18n="comparison">Antes y después</a></div>
+        <p id="loadingTxt" role="status" data-i18n="loading">Preparando la cabaña…</p>
+      </div>
+      <figure class="cover-photo">
+        <img src="./fotos/terraza-3.jpg" alt="" fetchpriority="high">
+        <figcaption><span data-i18n="spot.terraza">Terraza</span><span data-i18n="originalPhoto">Fotografía del refugio</span></figcaption>
+      </figure>
+    </main>
+    <footer class="cover-foot"><span data-i18n="approx">Recorrido 3D aproximado, hecho con las fotos reales del alojamiento.</span></footer>
   </div>
-</div>
+</section>
 
 </body>
 </html>

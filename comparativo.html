@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e7">
+  <title>Antes y después · Refugio Casablanca</title>
+  <link rel="stylesheet" href="./comparacion/galeria.css">
+  <script src="./comparacion/galeria.js" defer></script>
+</head>
+<body>
+  <header><span class="firma"><i>Rc</i> Refugio Casablanca</span><a href="./index.html">Volver al recorrido&nbsp; ↗</a></header>
+  <main>
+    <div class="intro"><div><p class="ubicacion">Lo Orozco · Chile</p><h1>Antes y <em>después</em></h1></div>
+    <p>Las diez paradas desde el mismo punto de vista. Desliza la línea para comparar cada detalle.</p></div>
+    <nav aria-label="Seleccionar parada">
+      <label for="parada">Parada</label>
+      <select id="parada">
+        <option value="llegada">01 · Llegada</option><option value="estac">02 · Estacionamiento</option>
+        <option value="terraza">03 · Terraza</option><option value="parrilla">04 · Parrilla</option>
+        <option value="tinaja" selected>05 · Tinaja</option><option value="comedor">06 · Living, comedor y cocina</option>
+        <option value="bano">07 · Baño</option><option value="hab1">08 · Dormitorio 1</option>
+        <option value="hab2">09 · Dormitorio 2</option><option value="piscina">10 · Piscina y jardín</option>
+      </select>
+      <div class="pasos"><button id="anterior" aria-label="Parada anterior">←</button><button id="siguiente" aria-label="Parada siguiente">→</button></div>
+    </nav>
+    <figure>
+      <div class="visor">
+        <img id="despues" src="./comparacion/tinaja-despues.webp" width="1100" height="700" alt="Tinaja mejorada">
+        <img id="antes" src="./comparacion/tinaja-antes.webp" width="1100" height="700" alt="Tinaja original">
+        <div class="corte" aria-hidden="true"><span>‹ ›</span></div>
+        <strong class="etiqueta izq">Antes</strong><strong class="etiqueta der">Después</strong>
+        <input id="division" type="range" min="0" max="100" value="50" aria-label="Porcentaje visible de la versión original" aria-valuetext="50 % de la versión original">
+      </div>
+      <figcaption><p id="detalle" aria-live="polite">El borde de madera deja el agua al descubierto. Dos bandas metálicas rodean el cuerpo de la tinaja.</p>
+        <a id="visitar" href="./index.html?spot=tinaja&amp;lang=es">Visitar en 3D&nbsp; ↗</a></figcaption>
+    </figure>
+    <footer>Capturas del modelo 3D · Versión original 05428ca y versión revisada · Cámara fija, modo día, 1100 × 700 px. <a href="./comparacion/antes-y-despues.pdf" download>Descargar el comparativo en PDF</a></footer>
+  </main>
+</body>
+</html>
